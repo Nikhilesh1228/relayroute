@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 90
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
+    hitl_max_auto_relays: int = 1
+    rag_min_similarity: float = 0.08
 
     @field_validator("cors_origins", mode="before")
     @classmethod

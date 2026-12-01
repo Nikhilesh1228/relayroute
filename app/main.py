@@ -12,7 +12,15 @@ from app.api.router import api_router
 from app.core.config import get_settings
 from app.db.base import Base
 from app.db.session import engine
-from app.models import Delivery, DeliveryEvent, HandoffOffer, OutboxEvent, User  # noqa: F401
+from app.models import (  # noqa: F401
+    AgentAuditLog,
+    Delivery,
+    DeliveryEvent,
+    HandoffOffer,
+    OutboxEvent,
+    PendingAction,
+    User,
+)
 
 settings = get_settings()
 REQUESTS = Counter("relayroute_http_requests_total", "HTTP requests", ["method", "path", "status"])
